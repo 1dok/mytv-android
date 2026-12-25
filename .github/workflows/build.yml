@@ -6,6 +6,7 @@ on:
       - main
       - beta
       - dev
+      - stable
   pull_request_target:
     branches:
       - dev
@@ -69,7 +70,7 @@ jobs:
     #   run  : ./gradlew clean
 
     - name: Build with Gradle (Release)
-      if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/beta'
+      if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/stable'
       env:
             VERSION_CODE: ${{ github.run_number }}
       run: |
