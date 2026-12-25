@@ -14,6 +14,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
     - name: Checkout code
@@ -118,7 +120,7 @@ jobs:
         mv tv/build/outputs/apk/original/debug/output-metadata.json tv/build/outputs/apk/release/output-metadata.json
 
     - name: Move Metadata  (Release)
-      if: github.event_name == 'push' && (github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/main')
+      if: github.event_name == 'push' && (github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/stable')
       run: |
         mv tv/build/outputs/apk/original/release/output-metadata.json tv/build/outputs/apk/release/output-metadata.json
 
@@ -140,6 +142,12 @@ jobs:
       run: |
         echo "release_title=V${{ env.info_version_name }} 稳定版本" >> $GITHUB_ENV
         echo "gitee_repo=mytvstable" >> $GITHUB_ENV
+
+    - name: Gen Tag(Stable)
+      if: github.event_name == 'push' && github.ref == 'refs/heads/stable'
+      run: |
+        echo "release_title=V${{ env.info_version_name }} stable版本" >> $GITHUB_ENV
+        echo "release_tag=stable-V${{ env.info_version_name }}" >> $GITHUB_ENV
     
     - name: Gen Tag(Beta)
       if: github.event_name == 'push' && github.ref == 'refs/heads/beta'
@@ -154,7 +162,7 @@ jobs:
         echo "gitee_repo=mytvdev" >> $GITHUB_ENV
         
     - name: Publish Release
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/stable')
       uses: softprops/action-gh-release@v2
       with:
         files: |
@@ -162,7 +170,7 @@ jobs:
             tv/build/outputs/apk/release/*original.apk
             tv/build/outputs/apk/release/*armeabi*x5offline.apk
             tv/build/outputs/apk/release/*arm64*x5offline.apk
-        tag_name: V${{ env.info_version_name }}
+        tag_name: ${{ env.release_tag || format('V{0}', env.info_version_name) }}
         name: ${{ env.release_title }}
         body: ${{ env.changelog }}${{ env.checksums }}
         generate_release_notes: true
