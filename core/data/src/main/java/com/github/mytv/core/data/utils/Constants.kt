@@ -1,8 +1,8 @@
+
 package com.github.mytv.core.data.utils
 
 import com.github.mytv.core.data.entities.epgsource.EpgSource
 import com.github.mytv.core.data.entities.epgsource.EpgSourceList
-import com.github.mytv.core.data.entities.iptvsource.IptvSource
 import com.github.mytv.core.data.entities.iptvsource.IptvSourceList
 
 /**
@@ -20,22 +20,13 @@ object Constants {
     const val APP_REPO = "https://github.com/mytv-android/mytv-android"
 
     /**
-     * 交流群 telegram
-     */
-    const val GROUP_TELEGRAM = "https://t.me/mytv_android_channel"
-
-    /**
      * 订阅源
      */
     val IPTV_SOURCE_LIST = IptvSourceList(
-        listOf(
-            IptvSource(
-                name = "WebView测试源",
-                url = "https://gitee.com/mytv-android/iptv-api/raw/master/output/webview_demo.m3u",
-            )
-        )
+        emptyList()
     )
-    /*  历史列表大小 */
+
+    /* 历史列表大小 */
     const val MAX_CHANNEL_HISTORY_SIZE = 15
 
     /**
@@ -64,7 +55,7 @@ object Constants {
      * 网页源央视频Cookie
      */
     const val HYBRID_YANGSHIPIN_COOKIE = ""
-    
+
     /**
      * 频道图标提供
      *
@@ -73,7 +64,6 @@ object Constants {
      * {name|lowercase} 转成小写
      *
      * {name|uppercase} 转成大写
-     *
      */
     const val CHANNEL_LOGO_PROVIDER = "https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name|uppercase}.png"
 
@@ -158,7 +148,7 @@ object Constants {
     const val LIVE_SEEKTO_MAX_REWIND_HOURS = 48L // 48小时
     const val LIVE_SEEKTO_MAX_REWIND_TIME = LIVE_SEEKTO_MAX_REWIND_HOURS * 60 * 60 * 1000 // 48小时转毫秒
 
-    const val DEFAULT_LOCAL_SYNC_FILE_PATH =  "file:///storage/emulated/0/Download/"
+    const val DEFAULT_LOCAL_SYNC_FILE_PATH = "file:///storage/emulated/0/Download/"
 
     const val APP_AUTHORITY = "android"
     const val APP_SCHEME = "mytv"
