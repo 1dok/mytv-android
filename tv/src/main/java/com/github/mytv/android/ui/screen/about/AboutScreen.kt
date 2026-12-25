@@ -1,3 +1,4 @@
+
 package com.github.mytv.android.ui.screen.about
 
 import androidx.compose.foundation.Image
@@ -54,6 +55,7 @@ import com.github.mytv.android.utlis.SystemInfo
 import com.github.mytv.android.utlis.SystemInfoSnapshot
 import androidx.compose.ui.res.stringResource
 import com.github.mytv.core.designsystem.Icon.Filled
+
 @Composable
 fun AboutScreen(
     modifier: Modifier = Modifier,
@@ -93,10 +95,10 @@ fun AboutScreen(
                     trailingContent = {
                         Text(
                             listOf(
-                            BuildConfig.APPLICATION_ID,
-                            BuildConfig.FLAVOR,
-                            BuildConfig.BUILD_TYPE,
-                            "${BuildConfig.VERSION_NAME}(${BuildConfig.VERSION_CODE})",
+                                BuildConfig.APPLICATION_ID,
+                                BuildConfig.FLAVOR,
+                                BuildConfig.BUILD_TYPE,
+                                "${BuildConfig.VERSION_NAME}(${BuildConfig.VERSION_CODE})",
                             ).joinToString("_")
                         )
                     },
@@ -111,18 +113,18 @@ fun AboutScreen(
                     modifier = Modifier.handleKeyEvents(onSelect = { visible = true }),
                     headlineContent = { Text(stringResource(R.string.ui_about_repo)) },
                     trailingContent = {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(Constants.APP_REPO)
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(Constants.APP_REPO)
 
-                        Icon(
-                            Filled.OpenInNew,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                        )
-                    }
+                            Icon(
+                                Filled.OpenInNew,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
                     },
                     selected = false,
                     index = 0,
@@ -133,37 +135,6 @@ fun AboutScreen(
                     onDismissRequest = { visible = false },
                     text = Constants.APP_REPO,
                     description = stringResource(R.string.ui_about_repo_qrcode_desc),
-                )
-            }
-
-            item {
-                var visible by remember { mutableStateOf(false) }
-
-                ListItem(
-                    modifier = Modifier.handleKeyEvents(onSelect = { visible = true }),
-                    headlineContent = { Text(stringResource(R.string.ui_about_telegram)) },
-                    trailingContent = {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(Constants.GROUP_TELEGRAM)
-
-                        Icon(
-                            Filled.OpenInNew,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                        )
-                    }
-                    },
-                    selected = false,
-                    index = 0,
-                )
-
-                QrcodePopup(
-                    visibleProvider = { visible },
-                    onDismissRequest = { visible = false },
-                    text = Constants.GROUP_TELEGRAM,
                 )
             }
 
@@ -257,30 +228,30 @@ fun AboutScreen(
                         .handleKeyEvents(onSelect = toUpdateScreen),
                     headlineContent = { Text(stringResource(R.string.ui_about_check_update)) },
                     trailingContent = {
-                    val currentVersion = BuildConfig.VERSION_NAME
-                    val latestVersion = latestVersionProvider().ifBlank { currentVersion }
+                        val currentVersion = BuildConfig.VERSION_NAME
+                        val latestVersion = latestVersionProvider().ifBlank { currentVersion }
 
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        if (latestVersion.compareVersion(currentVersion) > 0) {
-                        Text(
-                            stringResource(R.string.ui_about_update_new, latestVersion),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (isUpdateRowFocused) dynamicCinema.focus.accent
-                            else MaterialTheme.colorScheme.primary,
-                        )
-                        } else {
-                        Text(stringResource(R.string.ui_about_update_none))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (latestVersion.compareVersion(currentVersion) > 0) {
+                                Text(
+                                    stringResource(R.string.ui_about_update_new, latestVersion),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = if (isUpdateRowFocused) dynamicCinema.focus.accent
+                                    else MaterialTheme.colorScheme.primary,
+                                )
+                            } else {
+                                Text(stringResource(R.string.ui_about_update_none))
+                            }
+
+                            Icon(
+                                Filled.ChevronRight,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
                         }
-
-                        Icon(
-                            Filled.ChevronRight,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                        )
-                    }
                     },
                     selected = false,
                     index = -1,
@@ -302,7 +273,7 @@ private class AboutQrcode(val text: String, val description: String? = null)
 /**
  * 竖屏关于页。横屏是「左标题、右数值」的单行，长数值（包名、仓库地址、设备 ID）会把标题挤成两三行。
  * 竖屏改为：顶部应用卡（名称、版本、检查更新主按钮），下面按「项目 / 设备 / 网络」分组的分段列表，
- * 每项标题在上、数值在下，长数值直接换行。可扫码的项（仓库、Telegram、设备 ID）点开弹二维码，与横屏一致。
+ * 仓库地址可点击显示二维码。
  */
 @Composable
 private fun AboutPortraitContent(
@@ -321,12 +292,10 @@ private fun AboutPortraitContent(
             AboutRow(
                 title = stringResource(R.string.ui_about_repo),
                 value = Constants.APP_REPO,
-                qrcode = AboutQrcode(Constants.APP_REPO, stringResource(R.string.ui_about_repo_qrcode_desc)),
-            ),
-            AboutRow(
-                title = stringResource(R.string.ui_about_telegram),
-                value = Constants.GROUP_TELEGRAM,
-                qrcode = AboutQrcode(Constants.GROUP_TELEGRAM),
+                qrcode = AboutQrcode(
+                    Constants.APP_REPO,
+                    stringResource(R.string.ui_about_repo_qrcode_desc),
+                ),
             ),
         ),
         stringResource(R.string.ui_portrait_about_group_device) to listOf(
